@@ -1119,6 +1119,16 @@ class AdminController extends Controller
                         ->with('success', 'Lapak berhasil dinonaktifkan!');
     }
 
+    // Aktifkan kembali lapak
+    public function aktifkanLapak($id)
+    {
+        $lapak = LapakUmkm::findOrFail($id);
+        $lapak->update(['status' => 'aktif']);
+
+        return redirect()->route('admin.umkm')
+                        ->with('success', 'Lapak berhasil diaktifkan!');
+    }
+
     // Form edit lapak
     public function editLapak($id)
     {

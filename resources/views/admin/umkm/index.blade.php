@@ -65,6 +65,13 @@
                                     @method('PATCH')
                                     <button type="submit" class="text-red-600 hover:underline text-xs">Nonaktifkan</button>
                                 </form>
+                                @else
+                                <form method="POST" action="{{ route('admin.umkm.aktifkan', $l->id) }}"
+                                      onsubmit="return confirm('Aktifkan kembali lapak {{ $l->nama_usaha }}?')">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="text-green-600 hover:underline text-xs">Aktifkan</button>
+                                </form>
                                 @endif
                             </div>
                         </td>

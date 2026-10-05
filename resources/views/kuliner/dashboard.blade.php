@@ -48,7 +48,7 @@
                 <h3 class="text-lg font-semibold text-gray-800">Riwayat Transaksi Hari Ini</h3>
                 <div class="text-right">
                     <p class="text-xs text-gray-500">Total Pendapatan</p>
-                    <p class="text-lg font-bold text-green-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
+                    <p class="text-lg font-bold text-purple-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
                 </div>
             </div>
 

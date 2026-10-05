@@ -43,7 +43,7 @@
                     <span>🐟</span> Pakan Ikan
                 </a>
                 <a href="{{ route('loket.gasebo') }}"
-                    class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-cyan-700 {{ request()->routeIs('loket.gazebo') ? 'bg-cyan-700' : '' }}">
+                    class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-700 {{ request()->routeIs('loket.gasebo') ? 'bg-blue-700' : '' }}">
                     <span>🏠</span> Gazebo
                 </a>
             </nav>

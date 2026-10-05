@@ -8,7 +8,7 @@
         <h2 class="text-2xl font-bold text-gray-800">Input Tiket Masuk</h2>
         <div class="text-right">
             <p class="text-xs text-gray-500">Total Hari Ini</p>
-            <p class="text-lg font-bold text-green-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
+            <p class="text-lg font-bold text-blue-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
         </div>
     </div>
 

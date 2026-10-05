@@ -35,6 +35,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/umkm/{id}/bayar', [AdminController::class, 'simpanPembayaran'])->name('umkm.simpan_bayar');
     Route::get('/umkm/{id}/riwayat', [AdminController::class, 'riwayatPembayaran'])->name('umkm.riwayat');
     Route::patch('/umkm/{id}/nonaktifkan', [AdminController::class, 'nonaktifkanLapak'])->name('umkm.nonaktifkan');
+    Route::patch('/umkm/{id}/aktifkan', [AdminController::class, 'aktifkanLapak'])->name('umkm.aktifkan');
     Route::get('/umkm/{id}/edit', [AdminController::class, 'editLapak'])->name('umkm.edit');
     Route::patch('/umkm/{id}/update', [AdminController::class, 'updateLapak'])->name('umkm.update');
 
