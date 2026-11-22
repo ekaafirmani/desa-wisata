@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use App\Models\TiketMasuk;
+use App\Models\Parkir;
 use App\Models\TransaksiTubing;
 use App\Models\TiketKolam;
 use App\Models\SewaPelampung;
@@ -52,7 +52,7 @@ class AdminController extends Controller
 
         // === Pendapatan HARI INI per kategori ===
         $pendapatanHariIni = [
-            'parkir' => TiketMasuk::whereDate('created_at', $today)->sum('total_bayar'),
+            'parkir' => Parkir::whereDate('created_at', $today)->sum('total_bayar'),
 
             'kolam_renang' => TiketKolam::whereDate('created_at', $today)->sum('total_bayar') +
                 SewaPelampung::whereDate('created_at', $today)->sum('total_bayar'),
@@ -81,7 +81,7 @@ class AdminController extends Controller
 
         // === Pendapatan BULAN INI per kategori ===
         $pendapatanBulanIni = [
-            'parkir' => TiketMasuk::whereBetween('created_at', [$awalBulan, $akhirBulan])->sum('total_bayar'),
+            'parkir' => Parkir::whereBetween('created_at', [$awalBulan, $akhirBulan])->sum('total_bayar'),
 
             'kolam_renang' => TiketKolam::whereBetween('created_at', [$awalBulan, $akhirBulan])->sum('total_bayar') +
                 SewaPelampung::whereBetween('created_at', [$awalBulan, $akhirBulan])->sum('total_bayar'),
@@ -120,7 +120,7 @@ class AdminController extends Controller
         $aktivitasTerkini = collect();
 
         $aktivitasTerkini = $aktivitasTerkini->merge(
-            TiketMasuk::whereDate('created_at', $today)
+            Parkir::whereDate('created_at', $today)
                 ->latest()->limit(5)
                 ->get()->map(fn($t) => [
                     'waktu' => $t->created_at->format('H:i'),
@@ -239,7 +239,7 @@ class AdminController extends Controller
             $tanggal = now()->subDays($i)->toDateString();
             $label = now()->subDays($i)->format('d M');
 
-            $total = TiketMasuk::whereDate('created_at', $tanggal)->sum('total_bayar')
+            $total = Parkir::whereDate('created_at', $tanggal)->sum('total_bayar')
                 + TiketKolam::whereDate('created_at', $tanggal)->sum('total_bayar')
                 + SewaPelampung::whereDate('created_at', $tanggal)->sum('total_bayar')
                 + TransaksiTubing::whereDate('created_at', $tanggal)->sum('total_bayar')
@@ -260,7 +260,7 @@ class AdminController extends Controller
             $bulanAkhir = now()->subMonths($i)->endOfMonth();
             $label = now()->subMonths($i)->translatedFormat('M Y');
 
-            $total = TiketMasuk::whereBetween('created_at', [$bulanAwal, $bulanAkhir])->sum('total_bayar')
+            $total = Parkir::whereBetween('created_at', [$bulanAwal, $bulanAkhir])->sum('total_bayar')
                 + TiketKolam::whereBetween('created_at', [$bulanAwal, $bulanAkhir])->sum('total_bayar')
                 + SewaPelampung::whereBetween('created_at', [$bulanAwal, $bulanAkhir])->sum('total_bayar')
                 + TransaksiTubing::whereBetween('created_at', [$bulanAwal, $bulanAkhir])->sum('total_bayar')
@@ -771,14 +771,14 @@ class AdminController extends Controller
 
         $data = [];
 
-        if (in_array($filterKategori, ['semua', 'tiket_masuk'])) {
-            $tiket = TiketMasuk::with('petugas')
+        if (in_array($filterKategori, ['semua', 'parkir'])) {
+            $tiket = Parkir::with('petugas')
                 ->whereBetween('created_at', [$dari, $sampai])
                 ->latest()->get();
 
-            $data['tiket_masuk'] = [
-                'label' => '🎫 Tiket Masuk',
-                'label_bersih' => 'Tiket Masuk',
+            $data['parkir'] = [
+                'label' => '🎫 Parkir',
+                'label_bersih' => 'Parkir',
                 'total' => $tiket->sum('total_bayar'),
                 'kolom' => ['Waktu', 'Petugas', 'Jenis Kendaraan', 'Jumlah', 'Harga Satuan', 'Total'],
                 'baris' => $tiket->map(fn($t) => [

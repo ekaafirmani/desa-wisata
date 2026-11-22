@@ -77,7 +77,7 @@ class DummyDataSeeder extends Seeder
     private function hasExistingTransactions(): bool
     {
         $tables = [
-            'tiket_masuk',
+            'parkir',
             'tiket_kolam',
             'sewa_pelampung',
             'transaksi_tubing',
@@ -207,14 +207,14 @@ class DummyDataSeeder extends Seeder
             [
                 'nama_paket' => 'Paket Jelajah Desa Dummy',
                 'deskripsi' => 'Jelajah atraksi utama desa.',
-                'fasilitas' => 'Tiket masuk, pemandu, dan makan siang.',
+                'fasilitas' => 'Parkir, pemandu, dan makan siang.',
                 'harga_per_orang' => 75000,
                 'minimal_orang' => 10,
             ],
             [
                 'nama_paket' => 'Paket Family Tour Dummy',
                 'deskripsi' => 'Paket wisata untuk keluarga.',
-                'fasilitas' => 'Tiket masuk, pemandu, dan snack.',
+                'fasilitas' => 'Parkir, pemandu, dan snack.',
                 'harga_per_orang' => 100000,
                 'minimal_orang' => 5,
             ],
@@ -377,7 +377,7 @@ class DummyDataSeeder extends Seeder
             ], $this->timestamps($moment));
         }
 
-        $this->insertRows('tiket_masuk', $rows);
+        $this->insertRows('parkir', $rows);
     }
 
     private function seedKolam(Carbon $month): void

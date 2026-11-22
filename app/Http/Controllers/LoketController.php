@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\TiketMasuk;
+use App\Models\Parkir;
 use App\Models\MasterStok;
 use App\Models\PakanIkan;
 use App\Services\PakanIkanService;
@@ -30,7 +30,7 @@ class LoketController extends Controller
     // Halaman Tiket Masuk
     public function tiket()
     {
-        $riwayatQuery = TiketMasuk::where('user_id', auth()->id())
+        $riwayatQuery = Parkir::where('user_id', auth()->id())
             ->whereDate('created_at', today());
 
         $totalHariIni = (clone $riwayatQuery)->sum('total_bayar');
@@ -58,7 +58,7 @@ class LoketController extends Controller
         $hargaSatuan = self::HARGA_TIKET[$request->jenis_kendaraan];
         $totalBayar = $hargaSatuan * $request->jumlah;
 
-        TiketMasuk::create([
+        Parkir::create([
             'user_id' => auth()->id(),
             'jenis_kendaraan' => $request->jenis_kendaraan,
             'jumlah' => $request->jumlah,

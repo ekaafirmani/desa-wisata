@@ -5,9 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class TiketMasuk extends Model
+class Parkir extends Model
 {
-    protected $table = 'tiket_masuk';
+    protected $table = 'parkir';
 
     protected $fillable = [
         'user_id',

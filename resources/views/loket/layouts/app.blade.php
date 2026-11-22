@@ -36,7 +36,7 @@
             <nav class="flex-1 overflow-y-auto p-4 space-y-1">
                 <a href="{{ route('loket.tiket') }}"
                     class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-700 {{ request()->routeIs('loket.tiket') ? 'bg-blue-700' : '' }}">
-                    <span>🎫</span> Tiket Masuk
+                    <span>🎫</span> Parkir
                 </a>
                 <a href="{{ route('loket.pakan_ikan') }}"
                     class="flex items-center gap-3 px-4 py-2 rounded-lg hover:bg-blue-700 {{ request()->routeIs('loket.pakan_ikan') ? 'bg-blue-700' : '' }}">

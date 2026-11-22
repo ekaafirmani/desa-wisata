@@ -53,8 +53,7 @@
                 <select name="kategori"
                     class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-600">
                     <option value="semua" {{ $filterKategori == 'semua' ? 'selected' : '' }}>Semua Kategori</option>
-                    <option value="tiket_masuk" {{ $filterKategori == 'tiket_masuk' ? 'selected' : '' }}>Tiket Masuk</option>
-                    <option value="tubing" {{ $filterKategori == 'tubing' ? 'selected' : '' }}>Tubing</option>
+                    <option value="parkir" {{ $filterKategori == 'parkir' ? 'selected' : '' }}>Parkir</option>                    <option value="tubing" {{ $filterKategori == 'tubing' ? 'selected' : '' }}>Tubing</option>
                     <option value="kolam" {{ $filterKategori == 'kolam' ? 'selected' : '' }}>Kolam</option>
                     <option value="kuliner" {{ $filterKategori == 'kuliner' ? 'selected' : '' }}>Kuliner</option>
                     <option value="pakan_ikan" {{ $filterKategori == 'pakan_ikan' ? 'selected' : '' }}>Pakan Ikan</option>

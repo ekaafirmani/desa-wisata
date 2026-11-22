@@ -34,7 +34,7 @@
                         Selamat Datang di <span class="text-green-700">Desa Wisata Minapadi</span>
                     </h1>
                     <p class="text-gray-500 text-lg mb-8 leading-relaxed">
-                        Platform pengelolaan operasional wisata yang terintegrasi — mulai dari tiket masuk, wahana tubing, kolam renang, kuliner, hingga stok barang, semua dalam satu sistem.
+                        Platform pengelolaan operasional wisata yang terintegrasi — mulai dari wahana tubing, kolam renang, kuliner, hingga stok barang, semua dalam satu sistem.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-3">
                         <a href="{{ route('login') }}"
@@ -65,7 +65,7 @@
 
                     <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition">
                         <div class="text-3xl mb-3">🎫</div>
-                        <h3 class="font-semibold text-gray-800 mb-1">Loket Tiket</h3>
+                        <h3 class="font-semibold text-gray-800 mb-1">Loket</h3>
                         <p class="text-xs text-gray-500">Kelola tiket masuk kendaraan secara cepat dan akurat.</p>
                     </div>
 

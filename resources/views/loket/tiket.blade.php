@@ -5,7 +5,7 @@
 @section('content')
 
     <div class="flex items-center justify-between mb-6">
-        <h2 class="text-2xl font-bold text-gray-800">Input Tiket Masuk</h2>
+        <h2 class="text-2xl font-bold text-gray-800">Input Parkir</h2>
         <div class="text-right">
             <p class="text-xs text-gray-500">Total Hari Ini</p>
             <p class="text-lg font-bold text-blue-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
