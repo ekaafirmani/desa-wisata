@@ -107,13 +107,6 @@
                     </div>
                 </div>
 
-                {{-- Remember me --}}
-                <div class="flex items-center">
-                    <input type="checkbox" id="remember" name="remember"
-                           class="w-4 h-4 text-green-600 border-gray-300 rounded focus:ring-green-500">
-                    <label for="remember" class="ml-2 text-sm text-gray-600">Ingat saya</label>
-                </div>
-
                 {{-- Tombol login --}}
                 <button type="submit"
                         class="w-full bg-green-700 hover:bg-green-800 text-white py-2.5 rounded-lg text-sm font-medium transition">

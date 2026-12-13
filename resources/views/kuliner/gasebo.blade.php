@@ -8,7 +8,7 @@
         <h2 class="text-2xl font-bold text-gray-800">Sewa Gasebo Besar</h2>
         <div class="text-right">
             <p class="text-xs text-gray-500">Total Hari Ini</p>
-            <p class="text-lg font-bold text-amber-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
+            <p class="text-lg font-bold text-purple-700">Rp {{ number_format($totalHariIni, 0, ',', '.') }}</p>
         </div>
     </div>
 
@@ -80,11 +80,11 @@
                 {{-- Total Bayar --}}
                 <div class="bg-amber-50 rounded-lg px-4 py-3">
                     <p class="text-xs text-gray-500">Total Bayar</p>
-                    <p class="text-xl font-bold text-amber-700" id="total_bayar_display">Rp 0</p>
+                    <p class="text-xl font-bold text-purple-700" id="total_bayar_display">Rp 0</p>
                 </div>
 
                 <button type="submit"
-                        class="w-full bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                        class="w-full bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded-lg text-sm font-medium">
                     Simpan
                 </button>
             </form>
