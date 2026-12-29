@@ -39,6 +39,7 @@ class AuthenticatedSessionController extends Controller
             'tubing_dewasa' => route('tubing.dashboard'),
             'kolam'         => route('kolam.tiket'),
             'kuliner'       => route('kuliner.dashboard'),
+            'paket_wisata'  => route('paket_wisata.dashboard'),
             default         => route('login'),
         };
 
